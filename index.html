@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Ciné Village : découvrez les films à l'affiche et recherchez vos films préférés."
+    />
+    <title>Ciné Village — Films à l'affiche</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/pages/index.js"></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="index.html" aria-label="Ciné Village, retour à l'accueil">
+          <span class="brand__logo" aria-hidden="true">CV</span>
+          <span class="brand__name">Ciné Village</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Navigation principale">
+          <ul>
+            <li><a href="index.html" aria-current="page">Accueil</a></li>
+            <li><a href="search.html">Rechercher</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <h1 class="hero__title">Les films à l'affiche</h1>
+        <p class="hero__text">
+          Découvrez les films tendance du moment et trouvez votre prochaine séance.
+        </p>
+        <a class="btn btn--primary" href="search.html">Rechercher un film</a>
+      </section>
+
+      <section class="section" aria-labelledby="trending-title">
+        <div class="section__header">
+          <h2 id="trending-title" class="section__title">Films tendance</h2>
+        </div>
+
+        <p class="status" data-status role="status" aria-live="polite"></p>
+
+        <div class="movie-grid" data-trending-grid aria-busy="true"></div>
+
+        <div class="section__actions">
+          <button type="button" class="btn btn--primary" data-load-more>
+            Charger plus de films
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Données fournies par
+        <a href="https://www.omdbapi.com/" target="_blank" rel="noopener noreferrer">OMDb API</a>.
+        Projet pédagogique.
+      </p>
+    </footer>
+  </body>
+</html>
