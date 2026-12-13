@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Recherchez un film par son titre et affichez les résultats en temps réel."
+    />
+    <title>Rechercher un film — Ciné Village</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/pages/search.js"></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="index.html" aria-label="Ciné Village, retour à l'accueil">
+          <span class="brand__logo" aria-hidden="true">CV</span>
+          <span class="brand__name">Ciné Village</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Navigation principale">
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="search.html" aria-current="page">Rechercher</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="section" aria-labelledby="search-title">
+        <h1 id="search-title" class="section__title">Rechercher un film</h1>
+
+        <form class="search-form" role="search" data-search-form>
+          <label class="search-form__label" for="search-input">Titre du film</label>
+          <div class="search-form__row">
+            <input
+              id="search-input"
+              class="search-form__input"
+              type="search"
+              name="q"
+              placeholder="Ex : Guardians of the Galaxy"
+              autocomplete="off"
+              aria-describedby="search-hint"
+              data-search-input
+            />
+            <button type="submit" class="btn btn--primary">Rechercher</button>
+          </div>
+          <p id="search-hint" class="search-form__hint">
+            Saisissez au moins 2 caractères. Les résultats s'affichent en temps réel, sans rechargement.
+          </p>
+        </form>
+
+        <p class="status" data-status role="status" aria-live="polite"></p>
+        <p class="results-count" data-results-count aria-live="polite"></p>
+
+        <div class="movie-grid" data-results-grid aria-busy="false"></div>
+
+        <div class="section__actions">
+          <button type="button" class="btn btn--primary" data-load-more hidden>
+            Charger plus de résultats
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Données fournies par
+        <a href="https://www.omdbapi.com/" target="_blank" rel="noopener noreferrer">OMDb API</a>.
+        Projet pédagogique.
+      </p>
+    </footer>
+  </body>
+</html>
