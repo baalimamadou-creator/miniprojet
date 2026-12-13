@@ -1,0 +1,15 @@
+{
+  "name": "miniprojet",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Application web de cinéma consommant l'API OMDb (index, recherche et détail film).",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
