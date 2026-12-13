@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Détails d'un film : résumé, genre, acteurs et notes." />
+    <title>Détails du film — Ciné Village</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="module" src="/src/pages/movie.js"></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="index.html" aria-label="Ciné Village, retour à l'accueil">
+          <span class="brand__logo" aria-hidden="true">CV</span>
+          <span class="brand__name">Ciné Village</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Navigation principale">
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="search.html">Rechercher</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="section" aria-label="Détails du film">
+        <p class="status" data-status role="status" aria-live="polite"></p>
+
+        <div data-movie aria-busy="false"></div>
+
+        <p class="back-link">
+          <a href="search.html">Retour à la recherche</a>
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        Données fournies par
+        <a href="https://www.omdbapi.com/" target="_blank" rel="noopener noreferrer">OMDb API</a>.
+        Projet pédagogique.
+      </p>
+    </footer>
+  </body>
+</html>
