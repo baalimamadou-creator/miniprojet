@@ -35,12 +35,23 @@ function buildDetail(movie) {
   info.append(facts);
 
   const bonus = el('ul', 'movie-detail__bonus');
-  if (movie.imdbRating && movie.imdbRating !== 'N/A') {
-    bonus.append(el('li', null, `Note IMDb : ${movie.imdbRating}/10`));
+
+  const ratings = Array.isArray(movie.Ratings) ? movie.Ratings : [];
+  ratings.forEach((rating) => {
+    if (rating && rating.Source && rating.Value) {
+      bonus.append(el('li', null, `${rating.Source} : ${rating.Value}`));
+    }
+  });
+
+  const dvdDate = movie.DVD && movie.DVD !== 'N/A' ? movie.DVD : null;
+  const releaseDate = movie.Released && movie.Released !== 'N/A' ? movie.Released : null;
+
+  if (dvdDate) {
+    bonus.append(el('li', null, `Sortie DVD : ${formatFrenchDate(dvdDate)}`));
+  } else if (releaseDate) {
+    bonus.append(el('li', null, `Date de sortie : ${formatFrenchDate(releaseDate)}`));
   }
-  if (movie.DVD && movie.DVD !== 'N/A') {
-    bonus.append(el('li', null, `Sortie DVD : ${formatFrenchDate(movie.DVD)}`));
-  }
+
   if (bonus.childElementCount > 0) info.append(bonus);
 
   info.append(el('h2', 'movie-detail__subtitle', 'Résumé'));
