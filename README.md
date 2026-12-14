@@ -4,7 +4,7 @@ Application web permettant aux clients d'un cinéma de **visualiser les films à
 de **rechercher** un film et de consulter le **détail** d'un film. Les données proviennent de
 l'API [OMDb (The Open Movie Database)](https://www.omdbapi.com/).
 
-- Dépôt GitHub : **https://github.com/baalimamadou/miniprojet**
+- Dépôt GitHub : **https://github.com/baalimamadou-creator/miniprojet**
 
 ## Fonctionnalités
 
